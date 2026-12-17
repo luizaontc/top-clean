@@ -1,122 +1,25 @@
-"use client";
-
-import { useEffect } from "react";
-
 const WHATS = "https://wa.me/5517997254480";
 const INSTA = "https://www.instagram.com/robsin_sousa/";
-
+const photo = (id,w=900) => "https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w="+w+"&q=85";
 const auto = [
-  ["Lavação detalhada", "Limpeza interna e externa detalhada, com cuidado em cada canto do carro."],
-  ["Polimento e cristalização", "Brilho renovado e proteção para a pintura, com acabamento de carro novo."],
-  ["Insulfilm", "Troca e aplicação de insulfilm com acabamento limpo e sem bolhas."],
-  ["Revitalização de interior", "Interior renovado, plásticos e tecidos tratados para voltar a parecer novo."],
-];
-
+["Lavação detalhada","Limpeza interna e externa, com atenção a cada detalhe.","1607860108855-64acf2078ed9"],
+["Polimento e cristalização","Brilho renovado e proteção para a pintura.","1601362840469-51e4d8d58785"],
+["Insulfilm","Aplicação e troca de películas com acabamento preciso.","1492144534655-ae79c964c9d7"],
+["Revitalização de interior","Cuidado especial com plásticos, tecidos e acabamentos.","1503376780353-7e6692767b70"]];
 const casa = [
-  ["Sofás", "Higienização profunda que remove sujeira, ácaros e maus odores do tecido."],
-  ["Tapetes e poltronas", "Descontaminação e realce da cor original, sem agredir as fibras."],
-  ["Colchões", "Limpeza profunda com produtos germicidas e bactericidas."],
-  ["Bancos de carro", "Bancos, teto, carpetes e forros higienizados por dentro."],
-];
-
-function Cards({ items }) {
-  return (
-    <div className="grid">
-      {items.map(([t, d], i) => (
-        <article className="card reveal" style={{ transitionDelay: `${i * 90}ms` }} key={t}>
-          <div className="photo">[FOTO]</div>
-          <h3>{t}</h3>
-          <p>{d}</p>
-        </article>
-      ))}
-    </div>
-  );
-}
-
-export default function Page() {
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
-      { threshold: 0.15 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <main>
-      <header>
-        <a className="logo" href="#">TOP<span>CLEAN</span></a>
-        <nav>
-          <a href="#auto">Automotiva</a>
-          <a href="#casa">Estofados</a>
-          <a href="#antes">Antes e depois</a>
-        </nav>
-        <a className="btn small" href={WHATS} target="_blank" rel="noreferrer">Agendar no WhatsApp</a>
-      </header>
-
-      <section className="hero">
-        <div className="glow" />
-        <p className="tag reveal">Estética automotiva e higienização de estofados</p>
-        <h1 className="reveal">Seu carro e seu sofá<br />com cara de <em>novo</em>.</h1>
-        <p className="sub reveal">
-          Lavação detalhada, polimento, cristalização e higienização profunda de estofados,
-          com produtos germicidas e bactericidas que combatem maus odores e realçam a cor original do tecido.
-        </p>
-        <div className="cta reveal">
-          <a className="btn" href={WHATS} target="_blank" rel="noreferrer">Pedir orçamento no WhatsApp</a>
-          <a className="btn ghost" href={INSTA} target="_blank" rel="noreferrer">Ver trabalhos no Instagram</a>
-        </div>
-      </section>
-
-      <section id="auto">
-        <h2 className="reveal">Estética automotiva</h2>
-        <Cards items={auto} />
-      </section>
-
-      <section id="casa">
-        <h2 className="reveal">Higienização de estofados</h2>
-        <Cards items={casa} />
-      </section>
-
-      <section id="antes">
-        <h2 className="reveal">Antes e depois</h2>
-        <div className="grid">
-          {[1, 2, 3, 4].map((n, i) => (
-            <div className="photo big reveal" style={{ transitionDelay: `${i * 90}ms` }} key={n}>[FOTO]</div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="reveal">Como funciona</h2>
-        <div className="grid three">
-          {[
-            ["1. Chama no WhatsApp", "Conta o que você precisa, carro ou estofado."],
-            ["2. Recebe o orçamento", "Valor fechado antes de começar, sem surpresa."],
-            ["3. Agenda o serviço", "Combinamos o melhor dia e horário pra você."],
-          ].map(([t, d], i) => (
-            <article className="card reveal" style={{ transitionDelay: `${i * 90}ms` }} key={t}>
-              <h3>{t}</h3>
-              <p>{d}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="final reveal">
-        <h2>Pronto pra deixar tudo limpo de verdade?</h2>
-        <a className="btn" href={WHATS} target="_blank" rel="noreferrer">Chamar no WhatsApp</a>
-      </section>
-
-      <footer>
-        <strong>Top Clean</strong> · Robson Sousa ·{" "}
-        <a href={WHATS} target="_blank" rel="noreferrer">17 99725-4480</a> ·{" "}
-        <a href={INSTA} target="_blank" rel="noreferrer">@robsin_sousa</a>
-        <div className="muted">Cidade de atendimento: [COMPLETAR]</div>
-      </footer>
-
-      <a className="float" href={WHATS} target="_blank" rel="noreferrer" aria-label="WhatsApp">WhatsApp</a>
-    </main>
-  );
-}
+["Sofás","Higienização profunda para renovar seu estofado.","1555041469-a586c61ea9bc"],
+["Tapetes e poltronas","Limpeza cuidadosa das fibras e tecidos.","1567538096630-e0c55bd6374c"],
+["Colchões","Higienização com produtos germicidas e bactericidas.","1505693416388-ac5ce068fe85"],
+["Bancos de carro","Limpeza de bancos, carpetes, teto e forros.","1502877338535-766e1452684a"]];
+function WhatsIcon(){return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.84 9.84 0 0 0-8.5 14.8L2 22l5.36-1.41A9.85 9.85 0 1 0 12.04 2Zm0 17.95a8.13 8.13 0 0 1-4.15-1.14l-.3-.18-3.18.84.85-3.1-.2-.32a8.16 8.16 0 1 1 6.98 3.9Zm4.47-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.25-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.95-1.21-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.84.83-.84 2.03s.86 2.35.98 2.51c.12.16 1.7 2.6 4.13 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>}
+function Cards({items}){return <div className="grid">{items.map(([title,description,id])=><article className="card" key={title}><div className="photo"><img src={photo(id)} alt={title+" — imagem ilustrativa"} loading="lazy"/></div><div className="cardbody"><h3>{title}</h3><p>{description}</p><a href={WHATS+"?text="+encodeURIComponent("Olá! Gostaria de um orçamento para "+title+".")} target="_blank" rel="noreferrer">Solicitar orçamento <span>↗</span></a></div></article>)}</div>}
+export default function Page(){return <>
+<header><div className="navwrap"><a className="logo" href="#inicio">TOP<span>CLEAN</span><small>ESTÉTICA & HIGIENIZAÇÃO</small></a><nav><a href="#auto">Automotiva</a><a href="#casa">Estofados</a><a href="#contato">Contato</a></nav><a className="btn navbtn" href={WHATS} target="_blank" rel="noreferrer">Agendar agora ↗</a></div></header>
+<main><section className="hero" id="inicio"><img className="heroimg" src={photo("1601362840469-51e4d8d58785",2000)} alt="" fetchPriority="high"/><div className="heroinner"><p className="eyebrow">TOP CLEAN / CUIDADO EM CADA DETALHE</p><h1>Mais que limpeza.<br/>Um novo padrão.</h1><p className="lead">Estética automotiva e higienização de estofados. Renove o brilho, o conforto e a sensação de novo.</p><div className="actions"><a className="btn white" href={WHATS} target="_blank" rel="noreferrer"><WhatsIcon/> Solicitar orçamento</a><a className="btn outline" href="#auto">Conheça os serviços ↓</a></div></div><div className="herofoot"><span>ESTÉTICA AUTOMOTIVA</span><span>HIGIENIZAÇÃO PROFISSIONAL</span></div></section>
+<div className="strip"><span>ATENÇÃO AOS DETALHES</span><span>PRODUTOS PROFISSIONAIS</span><span>ATENDIMENTO PERSONALIZADO</span></div>
+<section className="section" id="auto"><div className="sectionhead"><div><p className="eyebrow">01 / AUTOMOTIVA</p><h2>Seu carro merece<br/>esse cuidado.</h2></div><p>Da pintura ao interior, serviços que valorizam cada detalhe do seu veículo.</p></div><Cards items={auto}/></section>
+<section className="feature"><img src={photo("1492144534655-ae79c964c9d7",1600)} alt="Automóvel com pintura brilhante — imagem ilustrativa" loading="lazy"/><div><p className="eyebrow">CUIDADO QUE SE PERCEBE</p><h2>O brilho está nos detalhes.</h2><p>Valorize seu veículo com um atendimento dedicado à estética e à conservação.</p><a className="btn white" href={WHATS} target="_blank" rel="noreferrer">Agende seu serviço ↗</a></div></section>
+<section className="section" id="casa"><div className="sectionhead"><div><p className="eyebrow">02 / ESTOFADOS</p><h2>Renove o conforto<br/>da sua casa.</h2></div><p>Higienização de tecidos e superfícies para ambientes mais agradáveis.</p></div><Cards items={casa}/></section>
+<section className="section process"><p className="eyebrow">SIMPLES E DIRETO</p><h2>Seu próximo passo.</h2><div className="steps">{[["01","Fale conosco","Conte o que precisa pelo WhatsApp."],["02","Receba o orçamento","Combine os detalhes do serviço."],["03","Agende seu horário","Escolha a melhor data para você."]].map(([n,t,d])=><div key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+<section className="contact" id="contato"><p className="eyebrow">VAMOS CONVERSAR?</p><h2>Seu carro. Sua casa.<br/>Tudo com cara de novo.</h2><div className="actions"><a className="btn white" href={WHATS} target="_blank" rel="noreferrer"><WhatsIcon/> Pedir orçamento</a><a className="btn outline" href={INSTA} target="_blank" rel="noreferrer">Veja nossos trabalhos ↗</a></div></section></main>
+<footer><a className="logo" href="#inicio">TOP<span>CLEAN</span></a><div>Robson Sousa · <a href={WHATS}>17 99725-4480</a> · <a href={INSTA}>Instagram</a></div><small>Imagens ilustrativas.</small></footer><a className="float" href={WHATS} target="_blank" rel="noreferrer" aria-label="Fale pelo WhatsApp"><WhatsIcon/></a></>}
